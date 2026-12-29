@@ -1,0 +1,25 @@
+In file included from tests/../tcp_stack/tcp_sock.c:3,
+                 from tests/retrans_unit.c:4:
+tcp_stack/include/tcp.h: In function ‘tcp_checksum’:
+tcp_stack/include/tcp.h:86:9: warning: converting a packed ‘struct tcphdr’ pointer (alignment 1) to a ‘u16’ {aka ‘short unsigned int’} pointer (alignment 2) may result in an unaligned pointer value [-Waddress-of-packed-member]
+   86 |         u16 cksum = checksum((u16 *)tcp, (int)tcp_len, sum);
+      |         ^~~
+tcp_stack/include/tcp.h:16:8: note: defined here
+   16 | struct tcphdr {
+      |        ^~~~~~
+In file included from tests/retrans_unit.c:7:
+tests/../tcp_stack/tcp_out.c: In function ‘tcp_send_control_packet’:
+tests/../tcp_stack/tcp_out.c:77:28: warning: ‘packet’ may be used uninitialized [-Wmaybe-uninitialized]
+   77 |         struct iphdr *ip = packet_to_ip_hdr(packet);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from tcp_stack/include/tcp.h:5:
+tcp_stack/include/ip.h:84:29: note: by argument 1 of type ‘const char *’ to ‘packet_to_ip_hdr’ declared here
+   84 | static inline struct iphdr *packet_to_ip_hdr(const char *packet)
+      |                             ^~~~~~~~~~~~~~~~
+tests/../tcp_stack/tcp_out.c: In function ‘tcp_send_reset’:
+tests/../tcp_stack/tcp_out.c:109:28: warning: ‘packet’ may be used uninitialized [-Wmaybe-uninitialized]
+  109 |         struct iphdr *ip = packet_to_ip_hdr(packet);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~
+tcp_stack/include/ip.h:84:29: note: by argument 1 of type ‘const char *’ to ‘packet_to_ip_hdr’ declared here
+   84 | static inline struct iphdr *packet_to_ip_hdr(const char *packet)
+      |                             ^~~~~~~~~~~~~~~~

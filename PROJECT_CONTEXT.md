@@ -1,6 +1,42 @@
 # P1—P5学习与阶段汇报任务上下文
 
-更新时间：2026年11月24日。
+更新时间：2026年12月11日。
+
+## 当前任务 P14网络传输机制实验三（已交付）
+
+当前报告已按用户12月11日新截图更新：三组cc/cp/pc耗时3.0799/11.6217/3.5217秒，tc h1/h2丢包63/60、180/87、32/54，TCP记录6234/16621/4842（重复数据记录0/118/3）。大小4194304字节与SHA256未变，cmp均一致，采集端丢包0。图4-2显示第263号Ack=58425，第353号快速重传Seq=58425/Len=536，第431号Ack=58961，恢复证据正确；图5为13项PASS、退出0；oj.jpg整体及三项通过。本次仅修改报告三行耗时表及4.3两句数据，代码、截图和提交包未改，未重跑测试。下面本Agent旧实测数据为历史记录，不得再次覆盖报告新截图数据。报告已补齐图片；下一步为复查或导出提交，OJ由用户提交并提供通过截图。
+
+用户要求完成P14，OJ沿用文件传输但链路2%随机丢包、每组20秒。已读取14页课件及原附件；tar仅含14-tcp_stack/tcp_topo_loss.py，实际h1-s1链路10ms/loss=2，另一路无损。原件保留；复用P13/file完整实现到P14/tcp_stack，未修改P1—P13。原始Makefile字节不变。
+
+实现：send_buf完整报文独立副本（数据/SYN/FIN），新累计ACK回收已确认节点、部分ACK裁剪队首，重传不推进snd_nxt或重复入队并刷新ACK/window/checksum；10ms扫描、初始200ms、指数退避、三次重传后仍未确认则RST清理。三个符合条件重复ACK提前重传并计入次数。接收rcv_ofo_buf改链表按序暂存、去重、连续交付；保持EOF前读尽数据。重复SYN回原SYN|ACK、重复SYN|ACK回ACK，FIN重传与重复确认；零窗口无在途数据时用旧序号探测，防开窗通知丢失死锁。活动定时器持Socket引用，finish关闭重传并释放队列。main/CLI、文件应用及P13校验和修复沿用；stdout验收为空。
+
+本Agent实际验证（WSL Ubuntu-24.04）：原始Makefile编译成功，框架packed等警告保留。真实Mininet双主机直连，两端出口netem各10ms/2%，端到端对应课件每方向一次丢包队列（未测试中间交换机）。多轮随机组合通过；最终test-results/final三组cc/cp/pc各4194304字节，3.0640/10.8773/3.4925秒，逐字节相同，SHA256=8ce2b17106b9123ce9a6a52194eb93ad909f09fc562ccc025cd6574ee9a4bc82；后续关闭、进程存活、stdout空也通过。tc h1/h2丢包cc=61/57、cp=155/78、pc=40/70，属于队列报文统计非TCP重传次数。
+
+抓包独立校验test-results/pcap-check.txt及final/pcap-check.json：TCP记录6221/16464/5003，校验和均通过，合并序号区间后每组4194304有效载荷；重复数据记录0/54/1仅为该捕获点观测，不能等同发送方重传次数。三份capture.log采集丢包0。真实debug：初次文件全对但Linux客户端PCAP少末尾，captured少于received而kernel drop0；启用--immediate-mode及200ms收尾后完整。initial/verified/capture-review保留调试/旧数据，不用于最终报告。
+
+tests/retrans_unit.c复用状态回归并增加真实tcp_out.c构造和捕获检查，13组PASS、退出0，ASan/UBSan未报错（packed框架关闭alignment子项）。覆盖SYN丢失与固定重传序号、指数退避与三次后RST、部分ACK与校验和、重复SYN/SYN|ACK、FIN重传、开窗探测、三个dupACK与次数，及P13原有状态、接收、EOF、校验回归。定时器推进属合成检查，不是真实等待测量。
+
+交付：tcp_stack/可本地测试（含原课件拓扑、scripts和Python参考端），tests/lab_test.py自动验收（启动前清理旧输出，PASS在完整关闭验收后输出）、check_pcaps.py、retrans_unit.c、pack_submission.py；单份report.md（3个完整核心函数、真实数据/debug、图1—6占位），本地测试与截图指南.md，evidence空目录。tcp-loss-submit.zip=41012字节、36项（15C+20头+原Makefile），根目录直接Makefile，无Python/数据/二进制/嵌套ZIP；源码逐文件核对，独立解压test-results/submission-build原Makefile编译成功。SHA256=77276ca79911bea6836e4dcb67f7b0071bede09f8234bf2b20d6e84f881879e8。未上传OJ，不预填通过。下一步用户上传ZIP、按指南截图；新轮次要同步报告数据，改C/头后重测重打包。未执行Git修改操作。
+
+## 当前任务 P13网络传输机制实验二（已交付）
+
+用户要求完成P13，并明确两个OJ只写一份报告。两张OJ截图要求echo至少5次循环、前缀精确server echoes:（冒号后空格），文件client-input.dat→server-output.dat、约4MB/10秒内；C/C及两种C/Linux互通。ZIP<5MB、原始Makefile、仅C和头文件、不含Python拓扑。P13只有16页课件，已读取；课件要求沿用旧框架。因此复制P11已完成实现到P13/echo与file，未修改P1—P12任何代码/报告/图片。
+
+共用协议栈：tcp_sock_read/write、窗口额度snd_wnd-(snd_nxt-snd_una)、1460字节MSS、窗口更新唤醒、环形缓冲65535字节、窗口内乱序按序号低16位暂存并去重（两份65536字节数组，随Socket释放）、按序FIN与先读尽缓冲再EOF。全局TCP锁延续P11，等待前解锁。tcp_finish增加发送等待唤醒；ACK窗口更新过滤旧SEG.SEQ/ACK。应用层echo为10轮63字节请求/78字节回复，C客户端核对精确回复后输出；server每次read加15字节前缀，行为与下发Python一致。file为32768字节块二进制fread/fwrite+write_all，按固定文件名读写，输入不嵌入、不入提交包。两版本C/头文件仅tcp_apps.c不同，Makefile与P11原附件字节一致。
+
+真实debug：初版C发送给Linux在约1.3MiB停住，初次validation/file-pc抓包定位到645字节载荷段TCP校验和错误；原checksum先折叠再加奇数尾字节，没有再次折叠进位。P13两版本include/checksum.h改为字节memcpy组成16位字、全部累加（含尾字节）后统一回卷；0xff/0xff/0x01单测网络结果0xfeff通过。没有将修复扩散到P11。
+
+初次本Agent实测：真实Mininet两主机单向10ms、无随机丢包，六种组合全部通过。echo cc/cp/pc各10条精确回复（cp的下发Python每次sleep1s，共约10.376s；非吞吐比较）。历史file cc=1.4802s、cp=1.5704s、pc=1.4752s，均4194304字节、逐字节一致、SHA256 f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26。计时从客户端启动前至观察完整输出文件，之后另等2.5s核对关闭；不是包含TIME_WAIT的总脚本时间。
+
+当前报告以用户新截图为准：evidence/1.jpg至5.jpg及oj_echo.jpg、oj_file.jpg均已补齐，verified-final已由用户重测覆盖。图1显示六场景通过；echo cc/cp/pc各10条，耗时0.2945/10.2985/0.2984s；图3文件耗时cc=1.5356s、cp=1.6726s、pc=1.5381s，大小与哈希仍同上，cmp均一致。图4校验六组通过且采集丢包均0，TCP记录echo=67/57/47、file=7389/16251/4686，文件载荷均4194304字节；零窗口file cc/cp各1次、pc为0。窗口截图第95号Win=0，96/97更新32768/65535，98及后续恢复数据。图5退出码0、六组PASS。两个OJ截图各三项Pass，报告4.5已明确全部通过（用户证据，本Agent未上传）。本次仅读截图并修改report.md表格、4.4和4.5正文及本上下文，未改代码、图片或重跑测试。
+
+所有C进程结束检查时存活、关闭状态到CLOSED；文件模式及C服务端stdout为空，echo客户端输出仅题目要求内容。仅用户栈节点屏蔽内核RST/ARP，Linux参考端保留内核，关闭offload。tests/lab_test.py自动建立/清理拓扑和保存两端工作目录/日志/PCAP；原Python echo副本位于echo/tcp_stack_trans.py，file参考实现位于tests/file_reference.py及file/tcp_stack_trans.py。本地每组独立当前目录，避免覆盖输入。
+
+证据完善：最初PCAP直接写Windows挂载目录产生采集丢记录（文件比较已通过），现脚本用WSL /tmp临时目录与64MiB采集缓冲，完成后复制回。六份最终capture.log均0 packets dropped by kernel，三组文件各完整捕获4194304载荷字节。tests/check_pcaps.py为独立网络字节序算法，全部TCP/IP校验和通过。初次TCP记录数echo=67/57/47，file=8914/16756/6097；file-cc观察1次零窗口且传输完成。test-results/pcap-check.txt保存的是历史检查，当前数字以上段新截图为准。旧validation/verified/final是调试或采集不完整记录，不作为最终报告数字依据。
+
+tests/stream_unit.c继承P11状态机并增加缓冲/数据与奇数校验回归，6组PASS；ASan/UBSan无报错，沿用packed框架关闭alignment子检查，不能称完全无警告。测试覆盖合并/重复FIN、同时关闭、RST/序号回绕、监听半连接回收、乱序/重复/部分读取/满缓冲零窗口恢复/数据+FIN/读尽再EOF，以及尾字节进位。
+
+交付：P13/echo、file两个可测试源码目录；唯一report.md（正式本科生口吻，读写及checksum完整源码，echo与文件结果、调试分析，现已补齐截图）；本地测试与截图指南.md；evidence；tests和test-results。tcp-echo-submit.zip=38542字节36项 SHA256 82c7b4435197fbdc23fcc5632ccb8354fb771734f46809ec7ec8aeddaf20542c；tcp-file-submit.zip=38367字节36项 SHA256 6ebc31d9fe5422949a2a6893f44694ea68b1cfe95ec5148dc6fa02b9c234c08c。每份15C+20头+Makefile，根目录直接Makefile，无Python/测试/输入数据/编译产物/嵌套ZIP。逐文件字节验证，独立解压test-results/submission-echo/file原Makefile编译成功。当前报告数据按用户截图核对，两个OJ均有通过截图；下一步可复查或导出报告。测试脚本重复使用已有输出目录会被旧server-output.dat误导，曾只读定位并告知换新目录或先清理本次输出，脚本未修复。修改C/头之后须同步两版本、重测并重新打包。
 
 ## 当前任务 第二阶段实验汇报（12页扩展版已交付）
 

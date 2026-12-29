@@ -1,0 +1,38 @@
+{
+  "echo-cc": {
+    "passed": true,
+    "seconds": 0.29448348500000066,
+    "bytes": null,
+    "sha256": null
+  },
+  "echo-cp": {
+    "passed": true,
+    "seconds": 10.29846308699996,
+    "bytes": null,
+    "sha256": null
+  },
+  "echo-pc": {
+    "passed": true,
+    "seconds": 0.29838064100010797,
+    "bytes": null,
+    "sha256": null
+  },
+  "file-cc": {
+    "passed": true,
+    "seconds": 1.5355886950000013,
+    "bytes": 4194304,
+    "sha256": "f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26"
+  },
+  "file-cp": {
+    "passed": true,
+    "seconds": 1.672580762999928,
+    "bytes": 4194304,
+    "sha256": "f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26"
+  },
+  "file-pc": {
+    "passed": true,
+    "seconds": 1.5381066349999628,
+    "bytes": 4194304,
+    "sha256": "f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26"
+  }
+}

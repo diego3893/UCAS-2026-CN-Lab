@@ -1,0 +1,21 @@
+PASS combined FIN|ACK, duplicate FIN, 2MSL scan and reference release
+PASS simultaneous close
+PASS RST close and sequence wraparound comparison
+PASS listener closes pending child without dangling references
+PASS out-of-order, duplicate, partial read, zero-window reopening, data+FIN, drain before EOF
+PASS checksum carry after odd final byte
+PASS SYN loss, fixed retransmit sequence, exponential backoff, three retries then RST
+PASS partial ACK trims prefix, retransmit checksum, cumulative ACK clears queue
+PASS duplicate SYN resends SYN-ACK without creating a second child
+PASS lost handshake ACK recovered by duplicate SYN-ACK
+PASS FIN retransmit and final ACK release retransmission timer
+PASS lost window-update probe does not consume sequence space
+PASS three duplicate ACKs trigger retransmit and count toward retry limit
+:0 switch state, from CLOSE_WAIT to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from SYN_SENT to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from ESTABLISHED to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from SYN_RECV to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from ESTABLISHED to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from LAST_ACK to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from ESTABLISHED to CLOSED.
+DEBUG: 0.0.0.0:0 switch state, from ESTABLISHED to CLOSED.

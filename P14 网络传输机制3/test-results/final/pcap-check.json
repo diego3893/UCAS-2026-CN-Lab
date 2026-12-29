@@ -1,0 +1,23 @@
+{
+  "file-cc": {
+    "records": 6234,
+    "sent_payload_bytes": 4194304,
+    "repeated_data_records": 0,
+    "unique_payload_bytes": 4194304,
+    "checksums_valid": true
+  },
+  "file-cp": {
+    "records": 16621,
+    "sent_payload_bytes": 4257552,
+    "repeated_data_records": 118,
+    "unique_payload_bytes": 4194304,
+    "checksums_valid": true
+  },
+  "file-pc": {
+    "records": 4842,
+    "sent_payload_bytes": 4197225,
+    "repeated_data_records": 3,
+    "unique_payload_bytes": 4194304,
+    "checksums_valid": true
+  }
+}

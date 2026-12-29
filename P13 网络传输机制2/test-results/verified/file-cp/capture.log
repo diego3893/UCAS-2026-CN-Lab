@@ -1,0 +1,4 @@
+tcpdump: listening on h2-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+4792 packets captured
+16946 packets received by filter
+12154 packets dropped by kernel

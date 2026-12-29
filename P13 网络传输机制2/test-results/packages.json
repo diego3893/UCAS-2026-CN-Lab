@@ -1,0 +1,14 @@
+{
+  "echo": {
+    "file": "tcp-echo-submit.zip",
+    "bytes": 38542,
+    "entries": 36,
+    "sha256": "82c7b4435197fbdc23fcc5632ccb8354fb771734f46809ec7ec8aeddaf20542c"
+  },
+  "file": {
+    "file": "tcp-file-submit.zip",
+    "bytes": 38367,
+    "entries": 36,
+    "sha256": "6ebc31d9fe5422949a2a6893f44694ea68b1cfe95ec5148dc6fa02b9c234c08c"
+  }
+}

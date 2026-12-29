@@ -1,0 +1,20 @@
+{
+  "file-cc": {
+    "passed": true,
+    "seconds": 2.814012135999988,
+    "bytes": 4194304,
+    "sha256": "8ce2b17106b9123ce9a6a52194eb93ad909f09fc562ccc025cd6574ee9a4bc82"
+  },
+  "file-cp": {
+    "passed": true,
+    "seconds": 12.134089839000012,
+    "bytes": 4194304,
+    "sha256": "8ce2b17106b9123ce9a6a52194eb93ad909f09fc562ccc025cd6574ee9a4bc82"
+  },
+  "file-pc": {
+    "passed": true,
+    "seconds": 2.9015695049999977,
+    "bytes": 4194304,
+    "sha256": "8ce2b17106b9123ce9a6a52194eb93ad909f09fc562ccc025cd6574ee9a4bc82"
+  }
+}

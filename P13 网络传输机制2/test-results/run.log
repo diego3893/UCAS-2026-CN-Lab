@@ -1,0 +1,23 @@
+echo-cc server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack server 10001
+echo-cc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack client 10.0.0.1 10001
+PASS echo-cc: 10 exact replies, 0.1278s
+echo-cp server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack server 10001
+echo-cp client: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack_trans.py client 10.0.0.1 10001
+PASS echo-cp: 10 exact replies, 10.1491s
+echo-pc server: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack_trans.py server 10001
+echo-pc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack client 10.0.0.1 10001
+PASS echo-pc: 10 exact replies, 0.0935s
+file-cc server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack server 10001
+file-cc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack client 10.0.0.1 10001
+PASS file-cc: 4194304 bytes, 0.3797s, SHA256=2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e
+file-cp server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack server 10001
+file-cp client: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/file_reference.py client 10.0.0.1 10001
+PASS file-cp: 4194304 bytes, 0.3733s, SHA256=2b07811057df887086f06a67edc6ebf911de8b6741156e7a2eb1416a4b8b1b2e
+file-pc server: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/file_reference.py server 10001
+file-pc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack client 10.0.0.1 10001
+Traceback (most recent call last):
+  File "/mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/lab_test.py", line 147, in <module>
+    main()
+  File "/mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/lab_test.py", line 99, in main
+    raise AssertionError('transfer deadline exceeded')
+AssertionError: transfer deadline exceeded

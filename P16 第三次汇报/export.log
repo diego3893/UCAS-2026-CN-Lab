@@ -1,0 +1,15 @@
+[Slidev] Try the new browser exporter!
+You can use the browser exporter instead by starting the dev server as normal and visit localhost:<port>/export
+
+
+
+  ●■▲
+  Slidev  v53.0.0 
+
+  theme       slidev-theme-ucas
+  css engine  unocss
+  entry       C:/Users/30130/Desktop/CN_Lab/P16 第三次汇报/slides.md
+  fonts named in this file: Century Gothic, Microsoft YaHei
+  a .pptx names fonts rather than embedding them, so recipients need these installed
+  ✓ exported to ./slides.pptx
+

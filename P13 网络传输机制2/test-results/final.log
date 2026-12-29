@@ -1,0 +1,19 @@
+echo-cc server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack server 10001
+echo-cc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack client 10.0.0.1 10001
+PASS echo-cc: 10 exact replies, 0.3120s
+echo-cp server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack server 10001
+echo-cp client: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack_trans.py client 10.0.0.1 10001
+PASS echo-cp: 10 exact replies, 10.3565s
+echo-pc server: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack_trans.py server 10001
+echo-pc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/echo/tcp_stack client 10.0.0.1 10001
+PASS echo-pc: 10 exact replies, 0.3016s
+file-cc server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack server 10001
+file-cc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack client 10.0.0.1 10001
+PASS file-cc: 4194304 bytes, 1.5041s, SHA256=f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26
+file-cp server: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack server 10001
+file-cp client: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/file_reference.py client 10.0.0.1 10001
+PASS file-cp: 4194304 bytes, 1.6064s, SHA256=f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26
+file-pc server: python3 /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/tests/file_reference.py server 10001
+file-pc client: /mnt/c/Users/30130/Desktop/CN_Lab/P13 网络传输机制2/file/tcp_stack client 10.0.0.1 10001
+PASS file-pc: 4194304 bytes, 1.4888s, SHA256=f1ad811f2cd37fcf64877af0c68b32f46a80bbe271f9e931f76fca02a1a49d26
+6 scenarios passed

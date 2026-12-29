@@ -1,0 +1,9 @@
+{
+  "file-cc": {
+    "records": 6528,
+    "sent_payload_bytes": 4262112,
+    "repeated_data_records": 47,
+    "unique_payload_bytes": 4194304,
+    "checksums_valid": true
+  }
+}
