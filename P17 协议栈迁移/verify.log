@@ -1,0 +1,4 @@
+PASS original test.py
+45d288c4f63b9a8d4b4f6f123d8cf011  large.dat
+45d288c4f63b9a8d4b4f6f123d8cf011  ../test-results/received.dat
+PASS wget 4MiB
